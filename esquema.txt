@@ -1,0 +1,121 @@
+Listado de rutas de carpetas para el volumen Windows
+C:\ diagrama.txt
+│   pom.xml
+├───.github
+│   └───modernize
+│       └───java-upgrade
+│           │   .gitignore
+│           └───hooks
+│               └───scripts
+│                       recordToolUse.ps1
+│                       recordToolUse.sh
+├───src
+│   ├───config
+│   ├───main
+│   │   ├───java
+│   │   │   └───com
+│   │   │       └───almacen
+│   │   │           │   ControlAlmacenApplication.java
+│   │   │           │   TestController.java
+│   │   │           ├───config
+│   │   │           ├───controller
+│   │   │           │       ApiExceptionHandler.java
+│   │   │           │       ClienteController.java
+│   │   │           │       MovimientoController.java
+│   │   │           │       ProductoController.java
+│   │   │           ├───dto
+│   │   │           │       ClienteRequest.java
+│   │   │           │       ClienteResponse.java
+│   │   │           │       MovimientoRequest.java
+│   │   │           │       MovimientoResponse.java
+│   │   │           │       ProductoRequest.java
+│   │   │           │       ProductoResponse.java
+│   │   │           ├───entity
+│   │   │           │       Cliente.java
+│   │   │           │       Movimiento.java
+│   │   │           │       Producto.java
+│   │   │           ├───repository
+│   │   │           │       ClienteRepository.java
+│   │   │           │       MovimientoRepository.java
+│   │   │           │       ProductoRepository.java
+│   │   │           └───service
+│   │   │               │   ClienteService.java
+│   │   │               │   MovimientoService.java
+│   │   │               │   ProductoService.java
+│   │   │               └───impl
+│   │   │                       ClienteServiceImpl.java
+│   │   │                       MovimientoServiceImpl.java
+│   │   │                       ProductoServiceImpl.java
+│   │   └───resources
+│   │       │   application.properties
+│   │       └───static
+│   │               index.html
+│   └───test
+│       └───java
+│           └───com
+│               └───almacen
+│                   └───controller
+└───target
+    ├───classes
+    │   │   application.properties
+    │   ├───com
+    │   │   └───almacen
+    │   │       │   ControlAlmacenApplication.class
+    │   │       │   TestController.class
+    │   │       │
+    │   │       ├───controller
+    │   │       │       ApiExceptionHandler.class
+    │   │       │       ClienteController.class
+    │   │       │       MovimientoController.class
+    │   │       │       ProductoController.class
+    │   │       │
+    │   │       ├───dto
+    │   │       │       ClienteRequest.class
+    │   │       │       ClienteResponse.class
+    │   │       │       MovimientoRequest.class
+    │   │       │       MovimientoResponse.class
+    │   │       │       ProductoRequest.class
+    │   │       │       ProductoResponse.class
+    │   │       │
+    │   │       ├───entity
+    │   │       │       Cliente.class
+    │   │       │       Movimiento$Tipo.class
+    │   │       │       Movimiento.class
+    │   │       │       Producto.class
+    │   │       │
+    │   │       ├───repository
+    │   │       │       ClienteRepository.class
+    │   │       │       MovimientoRepository.class
+    │   │       │       ProductoRepository.class
+    │   │       │
+    │   │       └───service
+    │   │           │   ClienteService.class
+    │   │           │   MovimientoService.class
+    │   │           │   ProductoService.class
+    │   │           │
+    │   │           └───impl
+    │   │                   ClienteServiceImpl.class
+    │   │                   MovimientoServiceImpl.class
+    │   │                   ProductoServiceImpl.class
+    │   │
+    │   └───static
+    │           index.html
+    │
+    ├───generated-sources
+    │   └───annotations
+    ├───generated-test-sources
+    │   └───test-annotations
+    ├───maven-status
+    │   └───maven-compiler-plugin
+    │       ├───compile
+    │       │   └───default-compile
+    │       │           createdFiles.lst
+    │       │           dependencies.lst
+    │       │           inputFiles.lst
+    │       │
+    │       └───testCompile
+    │           └───default-testCompile
+    │                   createdFiles.lst
+    │                   dependencies.lst
+    │                   inputFiles.lst
+    └───test-classes

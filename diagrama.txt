@@ -1,0 +1,34 @@
+mvn clean spring-boot:run
+control-almacen/
+├── pom.xml                                     DONE
+├── src/main/java/com/almacen/
+│   ├── ControlAlmacenApplication.java
+│   ├── config/
+│   │   └── BeanLifecycleConfig.java
+│   ├── entity/
+│   │   ├── Producto.java
+│   │   └── Movimiento.java
+│   ├── repository/
+│   │   ├── ProductoRepository.java
+│   │   └── MovimientoRepository.java
+│   ├── service/
+│   │   ├── ProductoService.java
+│   │   ├── MovimientoService.java
+│   │   └── impl/
+│   │       ├── ProductoServiceImpl.java
+│   │       └── MovimientoServiceImpl.java
+│   ├── dto/
+│   │   ├── ProductoRequest.java
+│   │   ├── ProductoResponse.java
+│   │   └── MovimientoRequest.java
+│   └── controller/
+│       ├── ProductoController.java
+│       └── MovimientoController.java
+├── src/main/resources/
+│   └── application.properties                  DONE
+└── src/test/java/com/almacen/
+    ├── service/
+    │   ├── ProductoServiceTest.java
+    │   └── MovimientoServiceTest.java
+    └── controller/
+        └── ProductoControllerTest.java
