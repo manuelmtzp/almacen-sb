@@ -45,3 +45,5 @@ Las contrasenas se verifican con BCrypt. La migracion inicial de `usuarios.pclav
 4. Confirma en el log cuantas cuentas fueron migradas y vuelve a deshabilitar la variable.
 
 La migracion solo actualiza valores no nulos que aun no tienen formato BCrypt; no se ha conectado ni aplicado a ninguna base de datos. En produccion, sirve el frontend por HTTPS y configura `APP_SESSION_COOKIE_SECURE=true`.
+
+Las direcciones pertenecen a un cliente y almacenan un codigo `principal` de un caracter. La restriccion unica de `(principal, id_cliente)` impide repetir cualquier codigo por cliente; cambiar el codigo de una direccion principal existente requiere hacerlo manualmente antes de asignar `P` a otra.

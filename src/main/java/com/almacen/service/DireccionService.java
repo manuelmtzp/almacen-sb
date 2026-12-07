@@ -10,6 +10,7 @@ public interface DireccionService {
     DireccionResponse crear(DireccionRequest request);
     Optional<DireccionResponse> buscarPorId(Long id);
     List<DireccionResponse> listarTodos();
+    List<DireccionResponse> listarPorCliente(Long clienteId);
     DireccionResponse actualizar(Long id, DireccionRequest request);
     void eliminar(Long id);
 }

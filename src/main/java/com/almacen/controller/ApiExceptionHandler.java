@@ -18,6 +18,12 @@ public class ApiExceptionHandler {
             .body(Map.of("error", "Not Found", "message", exception.getMessage()));
     }
 
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<Map<String, String>> solicitudInvalida(IllegalArgumentException exception) {
+        return ResponseEntity.badRequest()
+            .body(Map.of("error", "Bad Request", "message", exception.getMessage()));
+    }
+
     @ExceptionHandler(IllegalStateException.class)
     public ResponseEntity<Map<String, String>> conflicto(IllegalStateException exception) {
         return ResponseEntity.status(HttpStatus.CONFLICT)

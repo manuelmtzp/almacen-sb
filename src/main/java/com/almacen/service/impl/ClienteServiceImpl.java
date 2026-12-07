@@ -15,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
 
@@ -97,7 +98,8 @@ public class ClienteServiceImpl implements ClienteService {
         if (!repository.existsById(id)) {
             throw new java.util.NoSuchElementException("Cliente no encontrado: " + id);
         }
-        if (clienteDireccionRepository.existsByCliente_Id(id)) {
+        if (clienteDireccionRepository.existsByCliente_Id(id)
+                || !direccionRepository.findAllByCliente_Id(id).isEmpty()) {
             throw new IllegalStateException("Desvincula las direcciones del cliente antes de eliminarlo.");
         }
         repository.deleteById(id);
@@ -120,6 +122,13 @@ public class ClienteServiceImpl implements ClienteService {
         Set<Long> direccionesSolicitadas = new HashSet<>();
 
         for (DireccionRequest solicitud : solicitudes) {
+            if (solicitud.getPrincipal() == null || solicitud.getPrincipal().isBlank()) {
+                throw new IllegalArgumentException("Se requiere un código principal para la dirección.");
+            }
+            String principal = solicitud.getPrincipal().trim().toUpperCase(Locale.ROOT);
+            if (principal.length() != 1) {
+                throw new IllegalArgumentException("El código principal debe ser un solo carácter.");
+            }
             Direccion direccion = solicitud.getId() == null
                     ? new Direccion(
                             solicitud.getCalle(), solicitud.getNumero(), solicitud.getColonia(),
@@ -129,6 +138,10 @@ public class ClienteServiceImpl implements ClienteService {
                                     "Dirección no encontrada: " + solicitud.getId()));
 
             if (solicitud.getId() != null) {
+                if (!cliente.getId().equals(direccion.getCliente().getId())) {
+                    throw new IllegalStateException(
+                            "La dirección no pertenece al cliente indicado.");
+                }
                 direccion.setCalle(solicitud.getCalle());
                 direccion.setNumero(solicitud.getNumero());
                 direccion.setColonia(solicitud.getColonia());
@@ -137,6 +150,16 @@ public class ClienteServiceImpl implements ClienteService {
                 direccion.setEstado(solicitud.getEstado());
             }
 
+            boolean principalDuplicado = solicitud.getId() == null
+                    ? direccionRepository.existsByCliente_IdAndPrincipal(cliente.getId(), principal)
+                    : direccionRepository.existsByCliente_IdAndPrincipalAndIdNot(
+                            cliente.getId(), principal, solicitud.getId());
+            if (principalDuplicado) {
+                throw new IllegalStateException(
+                        "Ese código de dirección ya está asignado al cliente.");
+            }
+            direccion.setCliente(cliente);
+            direccion.setPrincipal(principal);
             direccion = direccionRepository.save(direccion);
             if (!direccionesSolicitadas.add(direccion.getId())) {
                 continue;

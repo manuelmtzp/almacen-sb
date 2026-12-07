@@ -9,9 +9,12 @@ public class DireccionResponse {
     private final String ciudad;
     private final String pais;
     private final String estado;
+    private final String principal;
+    private final Long clienteId;
 
     public DireccionResponse(Long id, String calle, String numero, String colonia,
-                             String ciudad, String pais, String estado) {
+                             String ciudad, String pais, String estado,
+                             String principal, Long clienteId) {
         this.id = id;
         this.calle = calle;
         this.numero = numero;
@@ -19,6 +22,8 @@ public class DireccionResponse {
         this.ciudad = ciudad;
         this.pais = pais;
         this.estado = estado;
+        this.principal = principal;
+        this.clienteId = clienteId;
     }
 
     public Long getId() { return id; }
@@ -28,4 +33,6 @@ public class DireccionResponse {
     public String getCiudad() { return ciudad; }
     public String getPais() { return pais; }
     public String getEstado() { return estado; }
+    public String getPrincipal() { return principal; }
+    public Long getClienteId() { return clienteId; }
 }

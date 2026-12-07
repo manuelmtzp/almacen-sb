@@ -5,6 +5,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -46,7 +49,16 @@ public class Direccion {
     @Size(max = 100)
     @Column(name = "destado", nullable = false, length = 100)
     private String dEstado;
-    
+
+    @NotBlank
+    @Size(min = 1, max = 1)
+    @Column(name = "principal", nullable = false, length = 1)
+    private String principal;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "id_cliente", nullable = false)
+    private Cliente cliente;
+
     // Constructor vacío requerido por JPA
     public Direccion() {}
 
@@ -103,4 +115,8 @@ public class Direccion {
     public void setEstado(String dEstado) {
         this.dEstado = dEstado;
     }
+    public String getPrincipal() { return principal; }
+    public void setPrincipal(String principal) { this.principal = principal; }
+    public Cliente getCliente() { return cliente; }
+    public void setCliente(Cliente cliente) { this.cliente = cliente; }
 }   

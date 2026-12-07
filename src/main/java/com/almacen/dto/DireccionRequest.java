@@ -31,6 +31,12 @@ public class DireccionRequest {
     @Size(max = 100)
     private String estado;
 
+    @NotBlank
+    @Size(min = 1, max = 1)
+    private String principal;
+
+    private Long clienteId;
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public String getCalle() { return calle; }
@@ -45,4 +51,8 @@ public class DireccionRequest {
     public void setPais(String pais) { this.pais = pais; }
     public String getEstado() { return estado; }
     public void setEstado(String estado) { this.estado = estado; }
+    public String getPrincipal() { return principal; }
+    public void setPrincipal(String principal) { this.principal = principal; }
+    public Long getClienteId() { return clienteId; }
+    public void setClienteId(Long clienteId) { this.clienteId = clienteId; }
 }

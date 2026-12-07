@@ -36,6 +36,7 @@ public class ClienteDireccionServiceImpl implements ClienteDireccionService {
     public ClienteDireccionResponse crear(ClienteDireccionRequest request) {
         Cliente cliente = buscarCliente(request.getClienteId());
         Direccion direccion = buscarDireccion(request.getDireccionId());
+        validarPropietario(cliente, direccion);
         validarSinDuplicado(cliente.getId(), direccion.getId(), null);
         return mapear(repository.save(new ClienteDireccion(cliente, direccion)));
     }
@@ -58,6 +59,7 @@ public class ClienteDireccionServiceImpl implements ClienteDireccionService {
                 .orElseThrow(() -> new NoSuchElementException("Relación no encontrada: " + id));
         Cliente cliente = buscarCliente(request.getClienteId());
         Direccion direccion = buscarDireccion(request.getDireccionId());
+        validarPropietario(cliente, direccion);
         validarSinDuplicado(cliente.getId(), direccion.getId(), id);
         relacion.setCliente(cliente);
         relacion.setDireccion(direccion);
@@ -66,10 +68,13 @@ public class ClienteDireccionServiceImpl implements ClienteDireccionService {
 
     @Override
     public void eliminar(Long id) {
-        if (!repository.existsById(id)) {
-            throw new NoSuchElementException("Relación no encontrada: " + id);
+        ClienteDireccion relacion = repository.findByIdWithReferences(id)
+                .orElseThrow(() -> new NoSuchElementException("Relación no encontrada: " + id));
+        Long direccionId = relacion.getDireccion().getId();
+        repository.delete(relacion);
+        if (!repository.existsByDireccion_Id(direccionId)) {
+            direccionRepository.deleteById(direccionId);
         }
-        repository.deleteById(id);
     }
 
     private Cliente buscarCliente(Long id) {
@@ -80,6 +85,13 @@ public class ClienteDireccionServiceImpl implements ClienteDireccionService {
     private Direccion buscarDireccion(Long id) {
         return direccionRepository.findById(id)
                 .orElseThrow(() -> new NoSuchElementException("Dirección no encontrada: " + id));
+    }
+
+    private void validarPropietario(Cliente cliente, Direccion direccion) {
+        if (direccion.getCliente() == null
+                || !cliente.getId().equals(direccion.getCliente().getId())) {
+            throw new IllegalStateException("La dirección no pertenece al cliente indicado.");
+        }
     }
 
     private void validarSinDuplicado(Long clienteId, Long direccionId, Long relacionActualId) {
@@ -105,6 +117,7 @@ public class ClienteDireccionServiceImpl implements ClienteDireccionService {
                 relacion.getCliente().getId(),
                 relacion.getCliente().getNombre(),
                 direccion.getId(),
-                descripcion);
+                descripcion,
+                direccion.getPrincipal());
     }
 }

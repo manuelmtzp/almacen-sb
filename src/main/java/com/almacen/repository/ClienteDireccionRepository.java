@@ -11,6 +11,7 @@ import java.util.Optional;
 public interface ClienteDireccionRepository extends JpaRepository<ClienteDireccion, Long> {
 
     List<ClienteDireccion> findAllByCliente_Id(Long clienteId);
+    List<ClienteDireccion> findAllByDireccion_Id(Long direccionId);
 
     boolean existsByCliente_IdAndDireccion_Id(Long clienteId, Long direccionId);
 

@@ -30,6 +30,11 @@ public class DireccionController {
         return ResponseEntity.ok(servicio.listarTodos());
     }
 
+    @GetMapping("/cliente/{clienteId}")
+    public ResponseEntity<List<DireccionResponse>> listarPorCliente(@PathVariable Long clienteId) {
+        return ResponseEntity.ok(servicio.listarPorCliente(clienteId));
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<DireccionResponse> buscarPorId(@PathVariable Long id) {
         return servicio.buscarPorId(id)
