@@ -14,8 +14,17 @@ public class CorsConfig implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/api/**")
+            .allowCredentials(true)
             .allowedOrigins(allowedOrigins)
             .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
-            .allowedHeaders("*");
+            .allowedHeaders("Content-Type", "X-CSRF-TOKEN")
+            .maxAge(3600);
+
+        registry.addMapping("/auth/**")
+            .allowCredentials(true)
+            .allowedOrigins(allowedOrigins)
+            .allowedMethods("GET", "POST", "OPTIONS")
+            .allowedHeaders("Content-Type", "X-CSRF-TOKEN")
+            .maxAge(3600);
     }
 }
